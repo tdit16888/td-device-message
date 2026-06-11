@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.td.message.task.mapper.TdCameraTaskMapper">
+
+    <resultMap type="org.td.message.task.domain.TdCameraTask" id="TdCameraTaskMap">
+        <result property="cameraTaskId" column="camera_task_id" jdbcType="INTEGER"/>
+        <result property="cameraId" column="camera_id" jdbcType="BIGINT"/>
+        <result property="taskName" column="task_name" jdbcType="VARCHAR"/>
+        <result property="taskType" column="task_type" jdbcType="VARCHAR"/>
+        <result property="taskStatus" column="task_status" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+    </resultMap>
+    <resultMap type="org.td.message.task.domain.vo.TdCameraTaskVo" id="TdCameraTaskMapVo">
+        <result property="cameraTaskId" column="camera_task_id" jdbcType="INTEGER"/>
+        <result property="cameraId" column="camera_id" jdbcType="BIGINT"/>
+        <result property="cameraUrl" column="camera_url" jdbcType="VARCHAR"/>
+        <result property="taskName" column="task_name" jdbcType="VARCHAR"/>
+        <result property="taskType" column="task_type" jdbcType="VARCHAR"/>
+        <result property="taskChildrenType" column="task_children_type" jdbcType="VARCHAR"/>
+        <result property="taskStatus" column="task_status" jdbcType="INTEGER"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="createBy" column="create_by" jdbcType="VARCHAR"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="updateBy" column="update_by" jdbcType="VARCHAR"/>
+        <result property="type" column="type" jdbcType="VARCHAR"/>
+        <result property="source" column="source" jdbcType="VARCHAR"/>
+        <result property="config" column="config" jdbcType="VARCHAR"/>
+        <result property="status" column="status" jdbcType="INTEGER"/>
+        <result property="startedAt" column="started_at" jdbcType="TIMESTAMP"/>
+        <result property="pausedAt" column="paused_at" jdbcType="TIMESTAMP"/>
+        <result property="stoppedAt" column="stopped_at" jdbcType="TIMESTAMP"/>
+        <result property="completedAt" column="completed_at" jdbcType="TIMESTAMP"/>
+        <result property="errorMessage" column="error_message" jdbcType="VARCHAR"/>
+        <result property="errorDetails" column="error_details" jdbcType="VARCHAR"/>
+        <result property="framesProcessed" column="frames_processed" jdbcType="INTEGER"/>
+        <result property="facesDetected" column="faces_detected" jdbcType="INTEGER"/>
+        <result property="facesRecognized" column="faces_recognized" jdbcType="INTEGER"/>
+        <result property="currentFps" column="current_fps" jdbcType="FLOAT"/>
+    </resultMap>
+    <sql id="queryTask">
+        SELECT
+            tct.camera_task_id,
+            tct.camera_id,
+            tct.server_id,
+            tct.task_id,
+            tct.task_name,
+            tct.task_type,
+            tct.task_children_type,
+            tct.task_status,
+            tct.camera_url,
+            tct.rule_ids,
+            tct.task_rules,
+            tct.stream_id,
+            t.type,
+            t.source,
+            t.config,
+            t.`status`,
+            t.started_at,
+            t.paused_at,
+            t.stopped_at,
+            t.completed_at,
+            t.error_message,
+            t.error_details,
+            t.frames_processed,
+            t.faces_detected,
+            t.faces_recognized,
+            t.current_fps,
+            tct.create_time,
+            tct.update_time
+        FROM
+            td_camera_task AS tct
+                LEFT JOIN tasks AS t ON tct.task_id = t.id
+    </sql>
+    <select id="queryByPage" resultMap="TdCameraTaskMapVo">
+        <include refid="queryTask"/>
+        ${ew.getCustomSqlSegment}
+    </select>
+    <select id="queryById" resultMap="TdCameraTaskMapVo"
+            parameterType="java.io.Serializable">
+        <include refid="queryTask"/>
+        WHERE tct.camera_task_id = #{id}
+    </select>
+
+</mapper>
+

@@ -1,0 +1,240 @@
+{
+  "groups": [
+    {
+      "name": "ffmpeg",
+      "type": "org.td.message.ffmpeg.config.FFmpegConfig",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "management.endpoint.sse-stats",
+      "type": "org.td.message.sse.endpoint.SseStatsEndpoint",
+      "sourceType": "org.td.message.sse.endpoint.SseStatsEndpoint"
+    },
+    {
+      "name": "reconnect",
+      "type": "org.td.message.ffmpeg.config.ReconnectConfig",
+      "sourceType": "org.td.message.ffmpeg.config.ReconnectConfig"
+    },
+    {
+      "name": "redisson",
+      "type": "org.td.message.config.redis.properties.RedissonProperties",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties"
+    },
+    {
+      "name": "redisson.cluster-servers-config",
+      "type": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties",
+      "sourceMethod": "getClusterServersConfig()"
+    },
+    {
+      "name": "redisson.single-server-config",
+      "type": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties",
+      "sourceMethod": "getSingleServerConfig()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "ffmpeg.ffprobe-path",
+      "type": "java.lang.String",
+      "description": "FFprobe 可执行文件路径（可选，不配置则自动检测）",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.frame-queue-size",
+      "type": "java.lang.Integer",
+      "description": "帧队列大小",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.path",
+      "type": "java.lang.String",
+      "description": "FFmpeg 可执行文件路径（可选，不配置则自动检测）",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.processing-threads",
+      "type": "java.lang.Integer",
+      "description": "处理线程数",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.resolved-ffmpeg-path",
+      "type": "java.lang.String",
+      "description": "实际使用的 FFmpeg 路径（初始化后设置）",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.resolved-ffprobe-path",
+      "type": "java.lang.String",
+      "description": "实际使用的 FFprobe 路径（初始化后设置）",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.timeout",
+      "type": "java.lang.Integer",
+      "description": "执行超时时间（毫秒）",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "ffmpeg.using-javacpp",
+      "type": "java.lang.Boolean",
+      "description": "是否使用 JavaCPP 绑定",
+      "sourceType": "org.td.message.ffmpeg.config.FFmpegConfig"
+    },
+    {
+      "name": "management.endpoint.sse-stats.cache.time-to-live",
+      "type": "java.time.Duration",
+      "description": "Maximum time that a response can be cached.",
+      "sourceType": "org.td.message.sse.endpoint.SseStatsEndpoint",
+      "defaultValue": "0ms"
+    },
+    {
+      "name": "management.endpoint.sse-stats.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable the sse-stats endpoint.",
+      "sourceType": "org.td.message.sse.endpoint.SseStatsEndpoint",
+      "defaultValue": true
+    },
+    {
+      "name": "reconnect.backoff-multiplier",
+      "type": "java.lang.Double",
+      "sourceType": "org.td.message.ffmpeg.config.ReconnectConfig"
+    },
+    {
+      "name": "reconnect.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "org.td.message.ffmpeg.config.ReconnectConfig"
+    },
+    {
+      "name": "reconnect.initial-delay",
+      "type": "java.lang.Integer",
+      "sourceType": "org.td.message.ffmpeg.config.ReconnectConfig"
+    },
+    {
+      "name": "reconnect.max-delay",
+      "type": "java.lang.Integer",
+      "sourceType": "org.td.message.ffmpeg.config.ReconnectConfig"
+    },
+    {
+      "name": "reconnect.timeout",
+      "type": "java.lang.Integer",
+      "sourceType": "org.td.message.ffmpeg.config.ReconnectConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.client-name",
+      "type": "java.lang.String",
+      "description": "客户端名称",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.idle-connection-timeout",
+      "type": "java.lang.Integer",
+      "description": "连接空闲超时，单位：毫秒",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.master-connection-minimum-idle-size",
+      "type": "java.lang.Integer",
+      "description": "master最小空闲连接数",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.master-connection-pool-size",
+      "type": "java.lang.Integer",
+      "description": "master连接池大小",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.read-mode",
+      "type": "org.redisson.config.ReadMode",
+      "description": "读取模式",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.slave-connection-minimum-idle-size",
+      "type": "java.lang.Integer",
+      "description": "slave最小空闲连接数",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.slave-connection-pool-size",
+      "type": "java.lang.Integer",
+      "description": "slave连接池大小",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.subscription-connection-pool-size",
+      "type": "java.lang.Integer",
+      "description": "发布和订阅连接池大小",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.subscription-mode",
+      "type": "org.redisson.config.SubscriptionMode",
+      "description": "订阅模式",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.cluster-servers-config.timeout",
+      "type": "java.lang.Integer",
+      "description": "命令等待超时，单位：毫秒",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$ClusterServersConfig"
+    },
+    {
+      "name": "redisson.key-prefix",
+      "type": "java.lang.String",
+      "description": "redis缓存key前缀",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties"
+    },
+    {
+      "name": "redisson.netty-threads",
+      "type": "java.lang.Integer",
+      "description": "Netty线程池数量,默认值 = 当前处理核数量 * 2",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties"
+    },
+    {
+      "name": "redisson.single-server-config.client-name",
+      "type": "java.lang.String",
+      "description": "客户端名称",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig"
+    },
+    {
+      "name": "redisson.single-server-config.connection-minimum-idle-size",
+      "type": "java.lang.Integer",
+      "description": "最小空闲连接数",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig"
+    },
+    {
+      "name": "redisson.single-server-config.connection-pool-size",
+      "type": "java.lang.Integer",
+      "description": "连接池大小",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig"
+    },
+    {
+      "name": "redisson.single-server-config.idle-connection-timeout",
+      "type": "java.lang.Integer",
+      "description": "连接空闲超时，单位：毫秒",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig"
+    },
+    {
+      "name": "redisson.single-server-config.subscription-connection-pool-size",
+      "type": "java.lang.Integer",
+      "description": "发布和订阅连接池大小",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig"
+    },
+    {
+      "name": "redisson.single-server-config.timeout",
+      "type": "java.lang.Integer",
+      "description": "命令等待超时，单位：毫秒",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties$SingleServerConfig"
+    },
+    {
+      "name": "redisson.threads",
+      "type": "java.lang.Integer",
+      "description": "线程池数量,默认值 = 当前处理核数量 * 2",
+      "sourceType": "org.td.message.config.redis.properties.RedissonProperties"
+    }
+  ],
+  "hints": []
+}

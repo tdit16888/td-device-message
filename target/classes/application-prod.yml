@@ -1,0 +1,193 @@
+--- # 监控配置
+server:
+  port: 8090
+  servlet:
+    context-path: /message
+#spring.boot.admin.client:
+#  # 增加客户端开关
+#  enabled: false
+#  # 设置 Spring Boot Admin Server 地址
+#  url: http://localhost:9090/admin
+#  instance:
+#    service-host-type: IP
+#  username: admin
+#  password: 123456
+
+--- # 数据库配置
+spring:
+  main:
+    allow-circular-references: true
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://113.44.157.91:3306/td_system_uat?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+#    username: tdit
+#    password: tdit@2155
+    url: jdbc:mysql://192.168.0.19:3306/facecv_dev?useUnicode=true&characterEncoding=UTF-8&autoReconnect=true&serverTimezone=Asia/Shanghai
+    username: facecv
+    password: tdit2155
+    hikari:
+      auto-commit: true
+      connection-test-query: SELECT 1
+      connection-timeout: 10000
+      idle-timeout: 30000
+      max-lifetime: 900000
+      maximum-pool-size: 30
+      minimum-idle: 10
+      pool-name: HikariCP
+      validation-timeout: 1000
+  quartz:
+    job-store-type: memory
+    properties:
+      org.quartz.threadPool.threadCount: 10
+  webflux:
+    multipart:
+      max-in-memory-size: 10240
+  jackson:
+    # 日期格式化
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      # 格式化输出
+      indent_output: false
+      # 忽略无法转换的对象
+      fail_on_empty_beans: false
+    deserialization:
+      # 允许对象忽略json中不存在的属性
+      fail_on_unknown_properties: false
+--- #mybatis-plus配置
+#mybatis-plus:
+#  mapper-locations: classpath*:/mapper/**Mapper.xml
+#  #mapper-locations: com/example/demo/mapper/**Mapper.xml
+#  type-aliases-package: org.td.**.entity
+#  mapperPackage: org.td.**.mapper
+#  global-config:
+#    db-config:
+#      id-type: auto
+#      # 逻辑删除配置
+#      logic-delete-value: 1
+#      logic-not-delete-value: 0
+#      db-type: mysql
+#      insertStrategy: NOT_NULL
+#      # 字段验证策略之 update,在 update 的时候的字段验证策略
+#      updateStrategy: NOT_NULL
+#      # 字段验证策略之 select,在 select 的时候的字段验证策略既 wrapper 根据内部 entity 生成的 where 条件
+#      where-strategy: NOT_NULL
+#  configuration:
+#    # 打印sql
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+#mybatis-plus:
+#  mapper-locations: classpath*:mapper/**/*.xml
+#  type-aliases-package: org.td.**.entity
+#  mapperPackage: org.td.**.mapper
+#  configuration:
+#    mapUnderscoreToCamelCase: true
+#    logImpl: org.apache.ibatis.logging.stdout.StdOutImpl # 控制台打印SQL
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 打印 SQL（可选）
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: org.td.**.mapper
+  mapperPackage: org.td.**.mapper
+# 多租户配置
+tenant:
+  # 是否开启
+  enable: true
+  # 排除表
+  excludes:
+    - sys_user
+
+--- # redis 单机配置(单机与集群只能开启一个另一个需要注释掉)
+spring.data:
+  redis:
+    # 地址
+    host: 192.168.0.19
+    # 端口，默认为6379
+    port: 6379
+    # 数据库索引
+    database: 4
+    # redis 密码必须配置
+    password: admin@2155
+    # 连接超时时间
+    timeout: 10s
+    # 是否开启ssl
+    ssl.enabled: false
+
+# redisson 配置
+redisson:
+  # redis key前缀
+  keyPrefix:
+  # 线程池数量
+  threads: 4
+  # Netty线程池数量
+  nettyThreads: 8
+  # 单节点配置
+  singleServerConfig:
+    # 客户端名称
+    clientName: td-management-system
+    # 最小空闲连接数
+    connectionMinimumIdleSize: 8
+    # 连接池大小
+    connectionPoolSize: 32
+    # 连接空闲超时，单位：毫秒
+    idleConnectionTimeout: 10000
+    # 命令等待超时，单位：毫秒
+    timeout: 3000
+    # 发布和订阅连接池大小
+    subscriptionConnectionPoolSize: 50
+
+#webclient配置地址
+webclient:
+  service1:
+    url: http://192.168.0.19:8086
+  service2:
+    url: http://192.168.0.19:8000
+  service3:
+    url: http://192.168.0.19:6100
+
+# FFmpeg 配置
+# path 和 ffprobe-path 可不配置，系统会自动检测
+# 自动检测顺序：配置路径 > 系统 PATH > 常见安装路径 > JavaCPP 绑定
+ffmpeg:
+  # FFmpeg 可执行文件路径（可选，不配置则自动检测）
+  # Windows 示例: C:/ffmpeg/bin/ffmpeg.exe
+  # Linux/macOS 示例: /usr/local/bin/ffmpeg
+  path: ffmpeg
+  # FFprobe 可执行文件路径（可选，不配置则自动检测）
+  ffprobe-path: ffprobe
+  # 执行超时时间（毫秒）
+  timeout: 50000
+  # 帧队列大小
+  frame-queue-size: 1000
+  # 处理线程数
+  processing-threads: 4
+
+# ffmpeg重连配置
+reconnect:
+  max-attempts: 50
+  initial-delay: 10000
+  max-delay: 30000
+  backoff-multiplier: 1.5
+  timeout: 100000
+  enabled: true
+
+frame:
+  output:
+    directory: /tmp/video-frames
+  processor:
+    enable-crop: true          # 是否启用图像剪裁
+    enable-enhancement: true   # 是否启用图像增强
+    crop-ratio: 0.8           # 剪裁比例（0-1之间）
+    target-width: 640         # 目标宽度
+    target-height: 480        # 目标高度
+    enhance-small-targets: true # 是否增强小目标识别
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,info
+  prometheus:
+    metrics:
+      export:
+        enabled: true
